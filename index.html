@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Cá Nhân – UET.A7</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Variables ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gd: #0f2d1c;       /* green deep */
+  --gm: #1a4731;       /* green mid */
+  --gl: #2d6a4f;       /* green light */
+  --gs: #52b788;       /* green soft */
+  --gold: #c8a96e;
+  --gold-l: #e8d5a3;
+  --cream: #faf7f0;
+  --cream2: #f2ece0;
+  --text: #1c2419;
+  --text2: #4a5a46;
+  --white: #ffffff;
+  --card-bg: rgba(255,255,255,0.92);
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(15,45,28,0.12);
+  --shadow-lg: 0 20px 60px rgba(15,45,28,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream2); }
+::-webkit-scrollbar-thumb { background: var(--gl); border-radius: 3px; }
+
+/* ── Navigation ───────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(15,45,28,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,169,110,0.25);
+  padding: 0 max(24px, 5vw);
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.nav-links { display: flex; gap: 4px; }
+
+.nav-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 8px 18px; border-radius: 100px;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--gold);
+  background: rgba(200,169,110,0.12);
+}
+
+.nav-badge {
+  background: rgba(200,169,110,0.15);
+  border: 1px solid rgba(200,169,110,0.3);
+  color: var(--gold-l);
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 100px;
+}
+
+/* ── Section Base ─────────────────────────────────────────────── */
+section { min-height: 100vh; padding: 100px max(24px,6vw) 80px; }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(82,183,136,0.12);
+  border: 1px solid rgba(82,183,136,0.3);
+  color: var(--gs);
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900; line-height: 1.15;
+  color: var(--gd);
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  color: var(--text2);
+  font-size: 1rem; font-weight: 400; line-height: 1.7;
+  max-width: 600px;
+}
+
+/* ── Placeholder styles ───────────────────────────────────────── */
+.ph {
+  border: 2px dashed rgba(45,106,79,0.35);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: var(--gl);
+  font-size: 0.85rem; font-style: italic;
+  background: rgba(45,106,79,0.04);
+  text-align: center;
+  cursor: text;
+  transition: border-color 0.2s;
+  outline: none;
+  min-height: 42px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ph:hover { border-color: var(--gl); background: rgba(45,106,79,0.08); }
+
+/* ══════════════════════════════════════════════════════════════ */
+/*  SECTION 1 – GIỚI THIỆU                                       */
+/* ══════════════════════════════════════════════════════════════ */
+#gioithieu {
+  background:
+    radial-gradient(ellipse 80% 60% at 90% 20%, rgba(82,183,136,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 10% 80%, rgba(200,169,110,0.06) 0%, transparent 60%),
+    var(--cream);
+  position: relative; overflow: hidden;
+}
+
+/* Decorative blobs */
+#gioithieu::before {
+  content: '';
+  position: absolute; top: -120px; right: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(45,106,79,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px; align-items: start;
+  max-width: 1100px; margin: 0 auto;
+}
+
+/* Profile card */
+.profile-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(45,106,79,0.1);
+  position: relative; overflow: hidden;
+  animation: slideUp 0.7s ease both;
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: linear-gradient(90deg, var(--gd), var(--gs), var(--gold));
+}
+
+.avatar-wrap {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--cream2);
+  background: linear-gradient(135deg, var(--gm), var(--gl));
+  margin: 0 auto 24px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; color: rgba(255,255,255,0.5);
+  box-shadow: 0 8px 24px rgba(45,106,79,0.25);
+  position: relative; overflow: hidden;
+}
+
+.avatar-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--cream2);
+  color: var(--text2);
+  font-size: 0.7rem; font-style: italic;
+  text-align: center; padding: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.avatar-placeholder:hover { background: var(--cream); }
+
+.profile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--gd); text-align: center;
+  margin-bottom: 6px;
+}
+
+.profile-fields { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+
+.field-row { display: flex; flex-direction: column; gap: 4px; }
+.field-label {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--gl);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip {
+  background: rgba(45,106,79,0.08);
+  border: 1px solid rgba(45,106,79,0.2);
+  color: var(--gm); font-size: 0.72rem; font-weight: 600;
+  padding: 4px 12px; border-radius: 100px;
+  cursor: pointer; transition: all 0.2s;
+}
+.chip:hover { background: var(--gm); color: white; }
+.chip-add {
+  border-style: dashed; color: var(--text2);
+  background: transparent;
+}
+
+/* Right column */
+.intro-right { display: flex; flex-direction: column; gap: 28px; animation: slideUp 0.7s 0.15s ease both; }
+
+.info-block {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(45,106,79,0.08);
+  position: relative;
+}
+
+.info-block-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--gm), var(--gl));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 14px; box-shadow: 0 4px 12px rgba(45,106,79,0.25);
+}
+
+.info-block h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--gd); margin-bottom: 12px;
+}
+
+.goal-list { display: flex; flex-direction: column; gap: 8px; }
+.goal-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px;
+  background: rgba(82,183,136,0.06);
+  border-radius: 10px;
+  border-left: 3px solid var(--gs);
+}
+.goal-dot { font-size: 1rem; margin-top: 1px; }
+
+/* ══════════════════════════════════════════════════════════════ */
+/*  SECTION 2 – DỰ ÁN                                           */
+/* ══════════════════════════════════════════════════════════════ */
+#duan {
+  background:
+    linear-gradient(180deg, var(--cream) 0%, #eef4ef 50%, var(--cream) 100%);
+  position: relative;
+}
+
+#duan::before {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0; height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--cream));
+  pointer-events: none; z-index: 1;
+}
+
+.duan-header { max-width: 1100px; margin: 0 auto 48px; }
+
+.assignments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 1100px; margin: 0 auto;
+}
+
+.assignment-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(45,106,79,0.08);
+  display: flex; flex-direction: column; gap: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative; overflow: hidden;
+  animation: fadeIn 0.5s ease both;
+}
+
+.assignment-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.assignment-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+}
+
+.card-1::after { background: linear-gradient(90deg, #2d6a4f, #52b788); }
+.card-2::after { background: linear-gradient(90deg, #1d4e89, #4a90d9); }
+.card-3::after { background: linear-gradient(90deg, #6d28d9, #a78bfa); }
+.card-4::after { background: linear-gradient(90deg, #b45309, #f59e0b); }
+.card-5::after { background: linear-gradient(90deg, #be185d, #f472b6); }
+.card-6::after { background: linear-gradient(90deg, #0f766e, #2dd4bf); }
+
+.card-top { display: flex; align-items: center; gap: 14px; }
+
+.card-num {
+  width: 46px; height: 46px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 900;
+  flex-shrink: 0;
+}
+.num-1 { background: rgba(45,106,79,0.1);  color: #1a4731; }
+.num-2 { background: rgba(29,78,137,0.1);  color: #1d4e89; }
+.num-3 { background: rgba(109,40,217,0.1); color: #6d28d9; }
+.num-4 { background: rgba(180,83,9,0.1);   color: #b45309; }
+.num-5 { background: rgba(190,24,93,0.1);  color: #be185d; }
+.num-6 { background: rgba(15,118,110,0.1); color: #0f766e; }
+
+.card-meta { flex: 1; }
+.card-module {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text2); margin-bottom: 3px;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--gd); line-height: 1.3;
+}
+
+.card-divider { height: 1px; background: var(--cream2); margin: 0 -4px; }
+
+.card-section { display: flex; flex-direction: column; gap: 6px; }
+.card-section-label {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text2);
+}
+
+.card-attach {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  background: var(--cream);
+  border: 1.5px dashed rgba(45,106,79,0.3);
+  border-radius: 10px; cursor: pointer;
+  color: var(--text2); font-size: 0.8rem;
+  transition: all 0.2s;
+}
+.card-attach:hover { border-color: var(--gl); background: rgba(45,106,79,0.06); color: var(--gl); }
+.attach-icon { font-size: 1rem; }
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 4px 12px; border-radius: 100px;
+  background: rgba(200,169,110,0.15);
+  border: 1px solid rgba(200,169,110,0.3);
+  color: #92622a;
+  align-self: flex-start;
+}
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+/* ══════════════════════════════════════════════════════════════ */
+/*  SECTION 3 – TỔNG KẾT                                        */
+/* ══════════════════════════════════════════════════════════════ */
+#tongket {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 30%, rgba(45,106,79,0.06) 0%, transparent 60%),
+    var(--cream);
+}
+
+.tongket-inner { max-width: 900px; margin: 0 auto; }
+
+.reflect-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+
+.reflect-card {
+  background: var(--white);
+  border-radius: 20px; padding: 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(45,106,79,0.08);
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.reflect-card.full { grid-column: 1 / -1; }
+
+.reflect-icon {
+  width: 52px; height: 52px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.icon-exp   { background: rgba(45,106,79,0.1); }
+.icon-skill { background: rgba(29,78,137,0.1); }
+.icon-proud { background: rgba(200,169,110,0.15); }
+.icon-chal  { background: rgba(190,24,93,0.1); }
+
+.reflect-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--gd);
+}
+
+.reflect-ph {
+  border: 2px dashed rgba(45,106,79,0.25);
+  border-radius: 12px; padding: 16px 18px;
+  color: var(--text2); font-size: 0.85rem;
+  font-style: italic; line-height: 1.7;
+  background: rgba(45,106,79,0.03);
+  min-height: 100px;
+  display: flex; align-items: flex-start;
+  cursor: text;
+}
+
+/* Skills learned list */
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag {
+  background: rgba(82,183,136,0.1);
+  border: 1px solid rgba(82,183,136,0.25);
+  color: var(--gl); font-size: 0.78rem; font-weight: 600;
+  padding: 6px 14px; border-radius: 100px;
+  cursor: pointer; transition: all 0.2s;
+}
+.skill-tag:hover { background: var(--gl); color: white; }
+.skill-tag.dashed {
+  border-style: dashed; color: var(--text2);
+  background: transparent;
+}
+
+/* Progress bars */
+.skill-bars { display: flex; flex-direction: column; gap: 12px; }
+.skill-bar-row { display: flex; flex-direction: column; gap: 5px; }
+.skill-bar-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.8rem; font-weight: 600; color: var(--text);
+}
+.skill-bar-track {
+  height: 8px; background: var(--cream2);
+  border-radius: 4px; overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--gm), var(--gs));
+  transition: width 1.5s ease;
+}
+
+/* ── Footer ───────────────────────────────────────────────────── */
+footer {
+  background: var(--gd);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 0.82rem;
+}
+footer span { color: var(--gold); font-weight: 600; }
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.assignment-card:nth-child(1) { animation-delay: 0.05s; }
+.assignment-card:nth-child(2) { animation-delay: 0.10s; }
+.assignment-card:nth-child(3) { animation-delay: 0.15s; }
+.assignment-card:nth-child(4) { animation-delay: 0.20s; }
+.assignment-card:nth-child(5) { animation-delay: 0.25s; }
+.assignment-card:nth-child(6) { animation-delay: 0.30s; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 32px; }
+  .reflect-grid { grid-template-columns: 1fr; }
+  .reflect-card.full { grid-column: 1; }
+  nav { padding: 0 16px; }
+  .nav-links a { padding: 6px 12px; font-size: 0.78rem; }
+}
+
+/* ── Decorative ────────────────────────────────────────────────── */
+.deco-line {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 2px; margin: 16px 0 24px;
+}
+
+.quote-block {
+  border-left: 4px solid var(--gold);
+  padding: 16px 20px;
+  background: rgba(200,169,110,0.07);
+  border-radius: 0 12px 12px 0;
+  font-style: italic; color: var(--text2);
+  font-size: 0.9rem; line-height: 1.7;
+  margin: 8px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!--  NAVIGATION                                                  -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">Portfolio Cá Nhân</div>
+  <div class="nav-links">
+    <a href="#gioithieu" class="active">Giới thiệu</a>
+    <a href="#duan">Dự án</a>
+    <a href="#tongket">Tổng kết</a>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!--  SECTION 1 – GIỚI THIỆU                                     -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section id="gioithieu">
+  <div class="intro-grid">
+
+    <!-- Cột trái -->
+    <div class="profile-card">
+
+      <div class="avatar-wrap">
+        <div class="avatar-placeholder">
+        <img src="https://i.postimg.cc/g2MgSbsF/Anh-dai-dien.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+</div>
+        </div>
+      </div>
+
+      <div class="profile-name">
+        <h2 class="name-display">Nguyễn Quang Sáng</h2>
+      </div>
+
+      <div class="profile-fields">
+
+        <div class="field-row">
+          <span class="field-label">🎓 Ngành học</span>
+          <div class="field-value">
+            Công nghệ kỹ thuật Điện tử-Viễn thông – UET
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="field-label">📅 Khóa</span>
+          <div class="field-value">K70</div>
+        </div>
+
+        <div class="field-row">
+          <span class="field-label">✉️ Email</span>
+          <div class="field-value">
+            Nguyenquangsang09072007
+            @gmail.com
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="field-label">❤️ Sở thích</span>
+          <div class="chips">
+            <span class="chip">Lập trình</span>
+            <span class="chip">Nghe nhạc</span>
+            <span class="chip">Hát</span>
+            <span class="chip">Chơi game</span>
+            <span class="chip">Đam mê khám phá</span>
+            <span class="chip">Đọc sách khoa học</span>
+            <span class="chip">Hiphop</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Cột phải -->
+    <div class="intro-right">
+
+      <div class="section-tag">✦ Trang 1 / 3</div>
+
+      <h1 class="section-title">
+        Xin chào, tôi là<br>
+        <em style="color:var(--gl)">sinh viên UET</em>
+      </h1>
+
+      <div class="deco-line"></div>
+
+      <!-- Giới thiệu bản thân -->
+      <style>
+    /* CSS xử lý ép chữ và con trỏ luôn đi liền với nhau */
+    .typing-container {
+        display: inline-block;
+        width: 100%;
+    }
+    .typing-effect {
+        font-family: inherit;
+        white-space: pre-wrap; 
+        display: inline !important; /* Buộc text hiển thị dạng dòng chữ liên tục */
+    }
+    .typing-cursor {
+        display: inline-block; /* Giúp con trỏ bám đuôi chữ mượt mà */
+        font-weight: bold;
+        color: #1a4d31; /* Màu xanh của thanh con trỏ nhấp nháy */
+        margin-left: 3px;
+        animation: blinkCursor 0.8s infinite;
+    }
+    @keyframes blinkCursor {
+        50% { opacity: 0; }
+    }
+</style>
+
+<div class="info-block">
+    <div class="info-block-icon">👋</div>
+    <h3>Giới thiệu bản thân</h3>
+    
+    <div class="ph" style="min-height:80px; align-items:flex-start; text-align:left; flex-direction:column;">
+        <div class="typing-container">
+            <span id="typing-text" class="typing-effect"></span><span id="typing-cursor" class="typing-cursor">|</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const textToType =`Xin chào! Mình là Nguyễn Quang Sáng, hiện đang là sinh viên khóa K70 ngành Công nghệ kỹ thuật Điện tử - Viễn thông tại Trường Đại học Công nghệ - ĐHQGHN (UET).
+        Là một người thuộc thế hệ Gen Z đam mê công nghệ, mình luôn giữ trong mình sự tò mò và đam mê khám phá những điều mới lạ. Ngoài những giờ học tập căng thẳng🔥, mình thường cân bằng cuộc sống bằng niềm vui nghe nhạc🎧, hát🎤 và chơi game🎮 cùng bạn bè
+        Portfolio này là nơi mình ghi lại hành trình tích lũy kỹ năng số, ứng dụng trí tuệ nhân tạo và định hình tư duy của bản thân trong suốt học kỳ này. Rất vui được kết nối và chia sẻ góc nhìn công nghệ với mọi người🥰🥰`;
+        
+        let index = 0;
+        const speed = 20; 
+        const textElement = document.getElementById("typing-text");
+        const cursorElement = document.getElementById("typing-cursor");
+
+        function typeWriter() {
+            if (index < textToType.length) {
+                textElement.innerHTML += textToType.charAt(index);
+                index++;
+                setTimeout(typeWriter, speed);
+            } else {
+                // === ĐOẠN SỬA ĐỔI: Khi gõ hết chữ, ẩn hoàn toàn con trỏ nhấp nháy ===
+                cursorElement.style.display = "none";
+            }
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", typeWriter);
+        } else {
+            typeWriter();
+        }
+    })();
+</script>
+
+      <!-- Mục tiêu học tập -->
+      <div class="info-block">
+        <div class="info-block-icon">🎯</div>
+        <h3>Mục tiêu học tập & Định hướng phát triển</h3>
+        <div class="goal-list">
+          <div class="goal-item">
+            <span class="goal-dot">🔹</span>
+            <div class="ph" style="flex:1; min-height:36px;">Năm nhất nắm vững kiến thức đại cương với mức điểm GPA mục tiêu từ 3.2/4.0 trở lên 📚✨</div>
+          </div>
+          <div class="goal-item">
+            <span class="goal-dot">🔹</span>
+            <div class="ph" style="flex:1; min-height:36px;">Hướng tới tấm bằng giỏi</div>
+          </div>
+          <div class="goal-item">
+            <span class="goal-dot">🔹</span>
+            <div class="ph" style="flex:1; min-height:36px;">Rèn luyện tư duy tự học chủ động, nâng cao khả năng tìm kiếm và sàng lọc thông tin nhạy bén cả trên môi trường internet lẫn các nguồn tài liệu học thuật 📚🔍. Đồng thời, thành thạo kỹ năng Prompt Engineering để biến AI thành trợ lý đắc lực phục vụ cho việc nghiên cứu và học tập hiệu quả</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mục tiêu Portfolio -->
+      <div class="info-block">
+        <div class="info-block-icon">📁</div>
+        <h3>Mục tiêu của Portfolio này</h3>
+        <div class="quote-block">
+          "Thể hiện các kỹ năng số đã học · Lưu trữ sản phẩm cá nhân để dễ dàng truy cập và chia sẻ · Ghi lại hành trình học tập của bản thân"
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!--  SECTION 2 – DỰ ÁN                                         -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section id="duan">
+  <div class="duan-header">
+    <div class="section-tag">✦ Trang 2 / 3</div>
+    <h2 class="section-title">Các Bài tập<br><em style="color:var(--gl)">đã hoàn thành</em></h2>
+    <div class="deco-line"></div>
+    <p class="section-sub">
+      Tập hợp 6 bài tập từ môn <strong>Nhập môn Công nghệ số và Ứng dụng TTNT (UET.A7)</strong>.
+      Mỗi bài trình bày mục tiêu, quá trình thực hiện và sản phẩm cuối cùng.
+    </p>
+  </div>
+
+  <div class="assignments-grid">
+
+    <!-- Bài 1 -->
+    <div class="assignment-card card-1">
+      <div class="card-top">
+        <div class="card-num num-1">1</div>
+        <div class="card-meta">
+          <div class="card-module">Bài tập 1 · Mục 1.4</div>
+          <div class="card-title">Thao tác cơ bản với tệp tin và thư mục</div>
+        </div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="card-section">
+        <span class="card-section-label">📝 Tóm tắt thực hiện</span>
+        <div class="ph" style="min-height:64px; align-items:flex-start; text-align:left;">
+          Mô tả quá trình thực hiện: tạo thư mục, đặt tên, sao chép, di chuyển, xóa tệp tin trên Windows...
+        </div>
+      </div>
+
+      <div class="card-section">
+        <span class="card-section-label">📎 Sản phẩm & Minh chứng</span>
+        <a href="https://drive.google.com/file/d/1W9NWvF_XKQde4eOsKDlZX5somM76TIUL/view?usp=drive_link" class="card-attach" target="_blank">
+  <span class="attach-icon">📄</span>
+  Xem báo cáo Bài tập 1 mục 1.4 (PDF)
+</a>
+      </div>
+    </div>
+
+    <!-- Bài 2 -->
+    <div class="assignment-card card-2">
+      <div class="card-top">
+        <div class="card-num num-2">2</div>
+        <div class="card-meta">
+          <div class="card-module">Bài tập 2 · Mục 2.4</div>
+          <div class="card-title">Tìm kiếm và đánh giá thông tin học thuật</div>
+        </div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="card-section">
+        <span class="card-section-label">📝 Tóm tắt thực hiện</span>
+        <div class="ph" style="min-height:64px; align-items:flex-start; text-align:left;">
+          Kết quả tìm kiếm học thuật bằng các toán tử nâng cao, bảng đánh giá nguồn tin đã thực hiện...
+        </div>
+      </div>
+
+      <div class="card-section">
+        <span class="card-section-label">📎 Sản phẩm & Minh chứng</span>
+        <a href="https://drive.google.com/file/d/12WhcJ3HxEpQk2qsxwDQfS3PCVWMzisMe/view?usp=sharing" class="card-attach" target="_blank">
+  <span class="attach-icon">📄</span>
+  Xem báo cáo Bài tập 2 mục 2.4 (PDF)
+</a>
+      </div>
+    </div>
+
+    <!-- Bài 3 -->
+    <div class="assignment-card card-3">
+      <div class="card-top">
+        <div class="card-num num-3">3</div>
+        <div class="card-meta">
+          <div class="card-module">Bài tập 2 · Mục 3.4</div>
+          <div class="card-title">Viết Prompt hiệu quả cho các tác vụ học tập</div>
+        </div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="card-section">
+        <span class="card-section-label">📝 Tóm tắt thực hiện</span>
+        <div class="ph" style="min-height:64px; align-items:flex-start; text-align:left;">
+          So sánh Prompt cơ bản – cải tiến – nâng cao, kết quả đầu ra từ AI và phân tích hiệu quả...
+        </div>
+      </div>
+
+      <div class="card-section">
+        <span class="card-section-label">📎 Sản phẩm & Minh chứng</span>
+<a href="https://drive.google.com/file/d/1lJWTgd0bsNA9wthDn9uV7rviBUF_XVP2/view?usp=sharing" class="card-attach" target="_blank">
+    <span class="attach-icon">📄</span>
+    Xem báo cáo Bài tập 2 mục 3.4 (PDF)
+</a>
+
+      </div>
+    </div>
+
+    <!-- Bài 4 -->
+    <div class="assignment-card card-4">
+      <div class="card-top">
+        <div class="card-num num-4">4</div>
+        <div class="card-meta">
+          <div class="card-module">Bài tập 3 · Mục 4.4</div>
+          <div class="card-title">Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</div>
+        </div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="card-section">
+        <span class="card-section-label">📝 Tóm tắt thực hiện</span>
+        <div class="ph" style="min-height:64px; align-items:flex-start; text-align:left;">
+          Minh chứng sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực tuyến...
+        </div>
+      </div>
+
+      <div class="card-section">
+        <span class="card-section-label">📎 Sản phẩm & Minh chứng</span>
+          <a href="https://drive.google.com/file/d/1HSNqWB5y7ozjCjSd8ixPKGFGsw8QPq7p/view?usp=sharing" class="card-attach" target="_blank">
+  <span class="attach-icon">📄</span>
+  Xem báo cáo Bài tập 3 mục 4.4 (PDF)
+</a>
+      </div>      
+    </div>
+
+    <!-- Bài 5 -->
+    <div class="assignment-card card-5">
+      <div class="card-top">
+        <div class="card-num num-5">5</div>
+        <div class="card-meta">
+          <div class="card-module">Bài tập 2 · Mục 5.4</div>
+          <div class="card-title">Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</div>
+        </div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="card-section">
+        <span class="card-section-label">📝 Tóm tắt thực hiện</span>
+        <div class="ph" style="min-height:64px; align-items:flex-start; text-align:left;">
+          Sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI...
+        </div>
+      </div>
+
+      <div class="card-section">
+        <span class="card-section-label">📎 Sản phẩm & Minh chứng</span>
+        <a href="https://drive.google.com/file/d/1_t0zpY4oyow148TQJzOQ3k3H5mOPOs9V/view?usp=sharing" class="card-attach" target="_blank">
+  <span class="attach-icon">📄</span>
+  Xem báo cáo Bài tập 2 mục 5.4 (PDF)
+</a>
+      </div>
+    </div>
+
+    <!-- Bài 6 -->
+    <div class="assignment-card card-6">
+      <div class="card-top">
+        <div class="card-num num-6">6</div>
+        <div class="card-meta">
+          <div class="card-module">Bài tập 4 · Mục 6.4</div>
+          <div class="card-title">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</div>
+        </div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="card-section">
+        <span class="card-section-label">📝 Tóm tắt thực hiện</span>
+        <div class="ph" style="min-height:64px; align-items:flex-start; text-align:left;">
+          Bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên nghiên cứu đã thực hiện...
+        </div>
+      </div>
+
+      <div class="card-section">
+        <span class="card-section-label">📎 Sản phẩm & Minh chứng</span>
+        <a href="https://drive.google.com/file/d/1LNHJkLJ3Zj4_dG5-Gt5otfYF1BrJ2iW2/view?usp=sharing" class="card-attach" target="_blank">
+  <span class="attach-icon">📄</span>
+  Xem báo cáo Bài tập 4 mục 6.4 (PDF)
+</a>
+      </div>
+    </div>
+
+  </div><!-- /.assignments-grid -->
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!--  SECTION 3 – TỔNG KẾT                                      -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section id="tongket">
+  <div class="tongket-inner">
+    <div class="section-tag">✦ Trang 3 / 3</div>
+    <h2 class="section-title">Nhìn lại<br><em style="color:var(--gl)">hành trình học tập</em></h2>
+    <div class="deco-line"></div>
+    <p class="section-sub">
+      Những trải nghiệm, kỹ năng và bài học quý giá từ quá trình xây dựng Portfolio này.
+    </p>
+
+    <div class="reflect-grid">
+
+      <!-- Trải nghiệm -->
+      <div class="reflect-card">
+        <div class="reflect-icon icon-exp">🌱</div>
+        <h3>Trải nghiệm & Cảm nhận cá nhân</h3>
+        <div class="reflect-ph">
+          Quá trình xây dựng Portfolio này thực sự là một hành trình tự nhìn nhận lại bản thân vô cùng ý nghĩa. Đây không chỉ là nơi lưu trữ sản phẩm, mà còn là 'thước phim' ghi lại sự trưởng thành của tôi qua từng bài tập và dự án thực tế.
+          khám phá ra cách biến các công cụ công nghệ thành một 'vũ khí' mạnh mẽ để xây dựng thương hiệu cá nhân! Việc tự tay trau chuốt từng dòng chữ, từng khối nội dung không chỉ giúp mình vượt qua sự bỡ ngỡ ban đầu về mặt kỹ thuật, mà còn tạo động lực lớn để mình tiếp tục học hỏi, sáng tạo thêm nhiều dự án xịn sò hơn nữa trong tương lai! 📈🔥✨"
+
+        </div>
+      </div>
+
+      <!-- Thách thức -->
+      <div class="reflect-card">
+        <div class="reflect-icon icon-chal">⚡</div>
+        <h3>Thách thức đã gặp phải</h3>
+        <div class="reflect-ph">
+          Khó khăn lớn nhất của mình ban đầu là việc cân đối thời gian giữa các môn học để kịp tiến độ và cách thiết kế giao diện web sao cho trực quan, bắt mắt. Mình đã chủ động giải quyết bằng cách áp dụng các công cụ quản lý tiến độ trực tuyến, chia nhỏ các đầu việc cần làm theo tuần và tận dụng tối đa sự hỗ trợ của AI để tối ưu hóa bố cục hiển thị!📊"
+        </div>
+      </div>
+
+      <!-- Kỹ năng số đã học -->
+      <div class="reflect-card">
+        <div class="reflect-icon icon-skill">💡</div>
+        <h3>Kiến thức & Kỹ năng số đã học được</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Kÿ năng tìm kiếm và khai thác thông tin</span>
+          <span class="skill-tag">Quản lý tệp tin</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Công cụ cộng tác</span>
+          <span class="skill-tag">AI tạo sinh</span>
+          <span class="skill-tag">Đạo đức AI</span>
+          <span class="skill-tag">Thiết kế đa phương tiện</span>
+          <span class="skill-tag">Machine Learning & Deep Learning</span>
+          <span class="skill-tag">Lựa chọn công cụ AI</span>
+        </div>
+        <div class="skill-bars" style="margin-top:8px;">
+          <div class="skill-bar-row">
+            <div class="skill-bar-label"><span>Kỹ năng số tổng quát</span><span style="color:var(--gl)">—%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%" data-width="78%"></div></div>
+          </div>
+          <div class="skill-bar-row">
+            <div class="skill-bar-label"><span>Sử dụng công cụ AI</span><span style="color:var(--gl)">—%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%" data-width="85%"></div></div>
+          </div>
+          <div class="skill-bar-row">
+            <div class="skill-bar-label"><span>Tư duy phê phán</span><span style="color:var(--gl)">—%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%" data-width="77%"></div></div>
+          </div>
+          <div class="skill-bar-row">
+            <div class="skill-bar-label"><span>Kỹ năng làm việc và Cộng tác số</span><span style="color:var(--gl)">—%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%" data-width="71%"></div></div>
+          </div>
+        </div>
+        <p style="font-size:0.72rem; color:var(--text2); font-style:italic;">*Điểm % tự đánh giá mức độ thành thạo</p>
+      </div>
+
+      <!-- Tâm đắc nhất -->
+      <div class="reflect-card">
+        <div class="reflect-icon icon-proud">🏆</div>
+        <h3>Điểm tâm đắc nhất</h3>
+        <div class="quote-block" style="margin-bottom:12px;">
+          "Điều tôi tự hào nhất khi hoàn thành Portfolio này là...mình đã bước ra khỏi vùng an toàn để tự tay hoàn thiện một hồ sơ năng lực số (Digital Profile) chỉn chu mang đậm bản sắc cá nhân! Nó không chỉ chứng minh kết quả học tập thực tế mà còn giúp mình hình thành tư duy tự học"
+        </div>
+      </div>
+
+      <!-- Định hướng tương lai -->
+      <div class="reflect-card full">
+        <div class="reflect-icon" style="background:rgba(45,106,79,0.1);">🚀</div>
+        <h3>Định hướng tiếp theo</h3>
+        <div class="reflect-ph" style="min-height:90px;">
+          Nâng cấp Portfolio thành CV số (Digital CV): Định hướng phát triển trang web này thành một hồ sơ năng lực cá nhân dài hạn. Không chỉ dừng lại ở các bài tập môn học, tôi sẽ tiếp tục cập nhật các dự án nghiên cứu, sản phẩm mạch điện tử, code lập trình và các chứng chỉ chuyên ngành tích lũy được trong các năm học tiếp theo.
+        </div>
+      </div>
+
+    </div><!-- /.reflect-grid -->
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                      -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<footer>
+  <p>Portfolio cá nhân · <span>Nhập môn Công nghệ số & Ứng dụng TTNT (UET.A7)</span></p>
+  <p style="margin-top:8px; font-size:0.75rem;">Trường Đại học Công nghệ – ĐHQG Hà Nội</p>
+</footer>
+
+
+<script>
+// ── Active nav on scroll ──────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => observer.observe(s));
+
+// ── Animate skill bars on scroll ─────────────────────────────
+const bars = document.querySelectorAll('.skill-bar-fill');
+const labels = document.querySelectorAll('.skill-bar-label span:last-child');
+
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      bars.forEach((bar, i) => {
+        const target = bar.dataset.width;
+        setTimeout(() => {
+          bar.style.width = target;
+          if (labels[i]) labels[i].textContent = target;
+        }, i * 200);
+      });
+      barObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+
+if (bars.length) barObserver.observe(bars[0].closest('.skill-bars'));
+
+// ── Smooth nav click ──────────────────────────────────────────
+navLinks.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
